@@ -1,0 +1,244 @@
+				demo
+import java.util.Scanner;
+ /*
+   This is a demo class for 
+   Project-1: PlaylistTest
+*/
+
+
+public class DemoTest1
+{
+   public static void main(String[] args)
+   {
+      Scanner scnr = new Scanner(System.in);
+      PlaylistTest headNode;
+      PlaylistTest curNode;
+      PlaylistTest lastNode;
+      int i= 3;
+               
+      headNode = new PlaylistTest();
+      lastNode = headNode;
+      
+      //--
+      String songName = "Deja Vu";
+      String artist = "Uki Violeta";
+      String album = "NIJISANJI";
+      int length = 240;
+      //---
+      //Songtest info = new Songtest(songName,artist,album,length);
+      headNode.add(songName,artist,album,length);
+      //headNode.insert(headNode,curNode);
+      //lastNode.insert(headNode,curNode);
+      //lastNode = curNode;
+      System.out.print(headNode.toString());
+      
+         
+   }//main bracket
+}//class bracket
+
+/* Objective
+   add song to playlist 
+   insert new song after current song
+      - if add in empty playlist, the song will be current
+   
+   Display playlist content
+   Display current song
+      first song should be display
+         (creat song reference vairable and assign first song)
+   Remove current song
+   Skip to next song
+   Return previous song
+   Exit
+*/
+
+/* menu option
+          "1) add song
+           2) insert new song
+           3) print contents
+           4) display current song
+           5) remove current song
+           6) skip/next song
+           7) back/previous song"   
+        */  
+
+/*
+       //if 1  
+        list.add();
+       // if 2
+        list.insert(); 
+       // if 3
+        toString playlist
+       // if 4
+        Songtest.getName
+            .getArtist
+            .getAlbum
+            .getlength
+       // if 5
+        list.remove();
+       // if 6
+        Songtest.getNext();
+       // if 7  
+        Songtest.getPrev();
+*/
+
+
+
+playlist
+
+
+// doubly class   
+//self note look in lab 6.16  head and tail prob isnt need but in demo test that later
+
+public class PlaylistTest extends Songtest
+{
+   private int size;//num of songs
+   Songtest head;
+   Songtest tail;
+   
+   //private Playlist nextSong;
+   
+   //no-argconstructor
+   public PlaylistTest()
+   {
+      size = 0;
+      head = null;
+      tail = null;  
+      
+   }
+   //arg constructor
+   public PlaylistTest(int listSize)
+   {
+      size = listSize;
+      head = null;
+      tail = null;
+   }
+     
+     
+//method: accepts Song obj and add to end of Playlist
+   public void add(String name, String artist, String album, int length)
+   {  
+      Songtest newSong = new Songtest(name,artist,album, length);
+      if(head == null)
+      {
+         head = newSong;
+         tail = newSong;
+      }
+      else
+      {
+         tail.setNext(newSong);
+         newSong.setPrev(tail);
+         tail = newSong;
+         
+      }
+   }
+       //new                                  
+  public void insertAfter(Songtest newSong,Songtest currSong)//need two paramerter 
+   {
+      
+      if(currSong == null)//insert to head
+      {
+         head = newSong;
+         tail = head;
+      }
+      else if (currSong == tail)//inster to tail
+      {
+         tail.setNext(newSong);
+         newSong.setPrev(tail);
+         tail = newSong;    
+      }
+      else //insert in between
+      {
+         Songtest temp = currSong.getNext();
+         newSong.setNext(temp);
+         newSong.setPrev(currSong);
+         currSong.setNext(newSong);
+         temp.setPrev(newSong);
+      }
+
+	/* try if fail to add in between
+	if (currSong != null && currSong.getNext() != null) {
+            Songtest temp = currSong.getNext();
+            newSong.setNext(temp);
+            newSong.setPrev(currSong);
+            currSong.setNext(newSong);
+            temp.setPrev(newSong);
+        } else {
+            // Handle the case where currSong or temp is null
+            System.out.println("Cannot insert between two existing songs. One or both songs are null.");
+        }
+	*/
+   }
+
+
+   public void removeSong(Songtest curSong)
+   {   
+      Songtest nexSong = curSong.getNext();
+      Songtest preSong = curSong.getPrev();
+      if (nexSong != null)
+      {
+         preSong = nexSong.getPrev();
+      }
+      if (preSong != null)
+      {
+         nexSong = preSong.getNext();
+      }
+      if (curSong == head)// remove head
+      {
+         head = nexSong;
+      }
+      if(curSong == tail)// remove tail
+      {
+         tail = preSong;
+      }
+      
+   }//method brace
+
+// toString method
+   @Override 
+   public String toString ()
+   {
+      String playlistInfo = "";
+      Songtest currentSong = head;
+      while(currentSong != head)
+      {
+         playlistInfo +="Name: " + currentSong.getName() + "\n";
+         playlistInfo +="Artist: " + currentSong.getArtist() + "\n";
+         playlistInfo +="Album: " + currentSong.getAlbum() + "\n";
+         playlistInfo +="Length: " + currentSong.getLength() + "\n";
+         
+         currentSong = currentSong.getNext();
+      }
+      return playlistInfo;
+   }
+}
+
+new Demo
+
+public static void main(String[] args)
+   {
+      PlaylistTest headNode;
+   
+      headNode = new PlaylistTest();
+   
+      String songName = "Deja Vu";
+      String artist = "Uki Violeta";
+      String album = "NIJISANJI";
+      int length = 240;
+   
+      headNode.add(songName, artist, album, length);
+   
+      System.out.print(headNode.toString());            
+   }//main bracket
+}//class bracket
+
+
+
+
+
+
+
+
+
+
+
+

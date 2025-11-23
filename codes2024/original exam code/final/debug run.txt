@@ -1,0 +1,386 @@
+// node(heart) class
+public class Song
+{
+   private String name;
+   private String artist;
+   private String album;
+   private int length;
+   
+   
+   private Song next;//next 'song' reference 
+   private Song prev;//previous 'song' 
+   
+   //no-arg contructor
+   public Song()
+   {
+      name = "";
+      artist = "";
+      album = "";
+      length = 0;
+   }
+   
+   //arg contructor
+   public Song(String name, String artist, String album, int length)
+   {
+      this.name = name;
+      this.artist = artist;
+      this.album = album;
+      this.length = length;
+   }
+   // setter
+   public void setName(String name)
+   {
+      this.name = name;
+   }
+   public void setArtist(String artist)
+   {
+      this.artist = artist;
+   }
+   public void setAlbum(String album)
+   {
+      this.album = album;
+   }
+   
+   public void setLength(int length)
+   {
+      this.length = length;
+   }
+   
+   public void setNext(Song next)
+   {
+      this.next = next;
+   }
+   
+   public void setPrev(Song prev)
+   {
+      this.prev = prev;
+   }
+   
+   // getter
+   public String getName()
+   {
+      return name;
+   }
+   public String getArtist()
+   {
+      return artist;
+   }
+   public String getAlbum()
+   {
+      return album;
+   }
+   public int getLength()
+   {
+      return length;
+   } 
+   
+   public Song getNext()
+   {
+      return next;
+   }
+   public Song getPrev()
+   {
+      return prev;
+   }
+ 
+}
+
+
+
+
+// doubly class   
+//self note look in lab 6.16  head and tail prob isnt need but in demo test that later
+
+public class Playlist extends Song
+{
+   private Song head;
+   private Song tail;
+   private int size; // Number of Songs
+   
+   private Song current;
+
+   public Playlist() 
+   {
+      size = 0;
+      head = null;
+      tail = null;
+   }
+   /*
+      add Song method
+   */
+   public void add(Song addToEnd) 
+   {
+   
+      if (head == null) 
+      {
+         head = addToEnd;
+         tail = addToEnd;
+      } 
+      else 
+      {
+         tail.setNext(addToEnd);
+         addToEnd.setPrev(tail);
+         tail = addToEnd;
+      }
+      size++;
+   }
+   /* 
+   insertAfter method
+   */
+   public void insertAfter(Song newSong,Song currSong)//need two paramerter 
+   {
+      
+      if (currSong == null) {
+        // Insert at the beginning of the playlist
+         newSong.setNext(head);
+         if (head != null) {
+            head.setPrev(newSong);
+         }
+         head = newSong;
+         if (tail == null) {
+            tail = newSong;
+         }
+      } else {
+         Song nextSong = currSong.getNext();
+         newSong.setNext(nextSong);
+         newSong.setPrev(currSong);
+         currSong.setNext(newSong);
+         if (nextSong != null) {
+            nextSong.setPrev(newSong);
+         } else {
+            tail = newSong;
+         }
+      }
+      
+      size++;
+   }
+
+   /*
+   remove Song
+   */ 
+   public void removeSong(Song curSong)
+   {   
+      Song nexSong = curSong.getNext();
+      Song preSong = curSong.getPrev();
+      
+      if (nexSong != null)
+      {
+         nexSong.setPrev(preSong);
+      }
+      else
+      {
+         tail = preSong;
+      }
+      
+      if (preSong != null)
+      {
+         preSong.setNext(nexSong);
+      }
+      else
+      {
+         head = nexSong;
+      }
+      
+      size--;
+   }
+  
+  // methods to get current, next, previous songs
+  
+   public void setCurrent(Song currSong)
+   {
+      current = currSong;
+   }    
+   
+   public Song getCurrent()
+   {
+      return current;
+   } 
+   public Song getNextSong()
+   {
+      if (current != null) 
+      {
+         if (current.getNext() != null && current.getNext() != tail) 
+         {
+            return current.getNext();
+         } 
+         else 
+         {
+            return head.getNext(); // Return the first song if at the end of the playlist
+         }
+      } 
+      else 
+      {
+         return null; // Return null if there is no current playing song
+      }
+   }
+   public Song getPreviousSong()
+   {
+      if (current != null) 
+      {
+         if (current.getPrev() != null && current.getPrev() != tail) 
+         {
+            return current.getPrev();
+         } 
+         else 
+         {
+            return head.getNext(); // Return the first song if at the end of the playlist
+         }
+      } 
+      else 
+      {
+         return null; // Return null if there is no current playing song
+      }      }
+
+   @Override
+   public String toString() {
+      String playlistInfo = "";
+   
+      Song currentSong = head;
+   
+      while (currentSong != null) {
+         playlistInfo += "Name: " + currentSong.getName() + 
+                         " Artist: " + currentSong.getArtist() +
+                         " Album: " + currentSong.getAlbum() + 
+                         " Length: " + currentSong.getLength() + "\n";
+      
+         currentSong = currentSong.getNext();
+      }
+   
+      return playlistInfo;
+   }
+}
+
+
+
+
+import java.util.Scanner;
+ /*
+   This is a demo class for 
+   Project-1: Playlist
+*/
+
+
+public class Demo
+{
+   public static void main(String[] args)
+   {
+      Scanner scnr = new Scanner(System.in);
+   
+      //Playlist currentNode = new Playlist();
+   
+              
+      String songName = "";
+      String artist = "";
+      String album = "";
+      int length = 0;
+      
+      String menuOption = "";// take menue option  in string
+   
+   
+      Playlist playlist =  new Playlist();
+      Song currentSong = playlist.getCurrent();
+      
+      
+      do
+      {
+         System.out.println("menu option\n"+
+                            "1) Add song\n"+
+                            "2) Insert new song\n"+
+                            "3) Display Playlist\n"+
+                            "4) Display current song\n"+
+                            "5) Remove current song\n"+
+                            "6) Skip to next song\n"+
+                            "7) Back to previous song\n"+
+                            "E) Exit\n");
+         menuOption = scnr.nextLine();
+         
+         if(menuOption.equals("1"))
+         {
+            System.out.print("Enter song name: ");
+            songName = scnr.nextLine();
+            System.out.print("Enter Artist name: ");
+            artist = scnr.nextLine();
+            System.out.print("Enter Album name: ");
+            album = scnr.nextLine();
+            System.out.print("Enter the length of the song in seconds: ");
+            length = scnr.nextInt();
+            scnr.nextLine();//clear buffer
+            
+            Song newSong = new Song(songName, artist,album,length);           
+            playlist.add(newSong);
+            currentSong = newSong;
+         }
+         if(menuOption.equals("2"))
+         {
+            //get new song info
+            System.out.print("Enter song name: ");
+            songName = scnr.nextLine();
+            System.out.print("Enter Artist name: ");
+            artist = scnr.nextLine();
+            System.out.print("Enter Album name: ");
+            album = scnr.nextLine();
+            System.out.print("Enter the length of the song in seconds: ");
+            length = scnr.nextInt();
+            scnr.nextLine();//clear buffer
+                       
+            Song newSong = new Song(songName, artist,album,length);
+            //insert at the end
+            playlist.insertAfter(newSong,currentSong);
+            currentSong = newSong;
+            
+         }
+         if(menuOption.equals("3"))
+         {
+            System.out.print("Display Playlist:\n" + playlist.toString());
+         }
+         if(menuOption.equals("4"))
+         {
+            if(currentSong != null)
+            {
+               System.out.println(currentSong.getName() + " by " + currentSong.getArtist() );
+            }
+            else
+            {
+               System.out.println("Error");
+            }
+         
+         }
+         
+         if(menuOption.equals("5"))
+         {
+            playlist.removeSong(currentSong);
+         }
+         if(menuOption.equals("6"))
+         {
+            Song nextSong = playlist.getNextSong();
+            if(nextSong != null)
+            {     
+               currentSong = nextSong;
+               System.out.println(currentSong.getName());
+            }
+            else
+            {
+               System.out.print("No next song available.");
+            }
+         }
+         if(menuOption.equals("7"))
+         {
+            Song previousSong = playlist.getPreviousSong();
+            if(previousSong != null)
+            {     
+               currentSong = previousSong;
+               System.out.println(currentSong.getName());
+            }
+            else
+            {
+               System.out.print("No previous song available.");
+            }
+            
+         }
+         
+         System.out.println();
+      }while(!menuOption.equalsIgnoreCase("E"));
+      
+                 
+   }//main bracket
+}//class bracket
